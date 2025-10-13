@@ -31,11 +31,12 @@
         // Initialize map (will be centered on user location)
         const map = L.map('map').setView([20, 0], 2);
         
-        // Dark blue theme
+        // Dark blue theme with better visibility
         L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
             attribution: '&copy; OpenStreetMap contributors, &copy; CARTO',
             maxZoom: 19,
-            minZoom: 2
+            minZoom: 2,
+            className: 'dark-map'
         }).addTo(map);
         
         // Get user's location
@@ -43,16 +44,16 @@
             navigator.geolocation.getCurrentPosition(function(position) {
                 const lat = position.coords.latitude;
                 const lon = position.coords.longitude;
-                map.setView([lat, lon], 13);
+                map.setView([lat, lon], 15);
                 
-                // Add marker at user location
+                // Add marker at user location (darker blue)
                 L.circleMarker([lat, lon], {
                     radius: 8,
-                    fillColor: '#4a90e2',
-                    color: '#6ba3f5',
+                    fillColor: '#1a3a52',
+                    color: '#2d5a7b',
                     weight: 2,
                     opacity: 1,
-                    fillOpacity: 0.8
+                    fillOpacity: 0.9
                 }).addTo(map);
             });
         }
